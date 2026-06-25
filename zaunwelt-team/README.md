@@ -35,18 +35,32 @@ npm run dev
 npm run cf:dev
 ```
 
-## Deployment (Cloudflare)
+## Deployment (Cloudflare, via GitHub Actions)
+
+Eigene, vom bestehenden `teamraum`-Projekt getrennte Ressourcen:
+
+- **D1-Datenbank:** `zaunwelt-team` (`d6ee6877-c17b-4d4d-83a1-ba550b329221`) – bereits
+  angelegt, Schema bereits eingespielt.
+- **Worker:** `zaunwelt-team-api` – serviert UI + `/api`.
+
+Der Workflow `.github/workflows/deploy-zaunwelt-team.yml` baut und deployt bei jedem Push
+auf `main` (Pfad `zaunwelt-team/**`) bzw. manuell über *Actions → Run workflow*. Dafür
+müssen im Repository unter **Settings → Secrets and variables → Actions** gesetzt sein:
+
+| Secret | Inhalt |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | API-Token mit Workers- und D1-Schreibrechten |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Account-ID |
+
+Nach dem ersten erfolgreichen Lauf ist die App unter
+`https://zaunwelt-team-api.<dein-subdomain>.workers.dev` erreichbar.
+
+### Alternativ: manuell von einem angemeldeten Rechner
 
 ```bash
-# Schema in die echte D1-Datenbank schreiben (einmalig / bei Änderungen)
-npm run db:remote
-
-# Bauen und deployen
-npm run deploy
+npm run db:remote   # Schema (idempotent) erneut einspielen, falls nötig
+npm run deploy      # build + wrangler deploy
 ```
-
-Danach ist die App unter `https://zaunwelt-team.<dein-subdomain>.workers.dev` erreichbar
-(oder unter einer eigenen Domain, die in Cloudflare gebunden wird).
 
 ## Erste Schritte in der App
 

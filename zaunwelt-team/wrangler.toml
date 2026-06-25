@@ -1,4 +1,4 @@
-name = "zaunwelt-team"
+name = "zaunwelt-team-api"
 main = "worker/index.ts"
 compatibility_date = "2024-11-27"
 
@@ -10,10 +10,9 @@ binding = "ASSETS"
 not_found_handling = "single-page-application"
 run_worker_first = true
 
-# Cloudflare D1 (SQLite) database. Create it once with:
-#   npx wrangler d1 create zaunwelt_team
-# then paste the returned database_id below.
+# Cloudflare D1 (SQLite) database "zaunwelt-team" (eigene Ressource, getrennt
+# vom bestehenden teamraum-Projekt).
 [[d1_databases]]
 binding = "DB"
-database_name = "zaunwelt_team"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_name = "zaunwelt-team"
+database_id = "d6ee6877-c17b-4d4d-83a1-ba550b329221"
