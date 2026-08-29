@@ -1,0 +1,55 @@
+{
+  "pkg": "hasi-elektronic",
+  "globalName": "HasiElektronic",
+  "shape": "package",
+  "entry": "./.design-sync/ds-entry.ts",
+  "srcDir": "src",
+  "tsconfig": "tsconfig.app.json",
+  "buildCmd": "npx tailwindcss -c .design-sync/tailwind.ds.config.js -i src/index.css -o .design-sync/.cache/ds-styles.css --minify",
+  "cssEntry": ".design-sync/.cache/ds-styles.css",
+  "componentSrcMap": {
+    "Layout": "src/components/Layout.tsx",
+    "Header": "src/components/Header.tsx",
+    "Footer": "src/components/Footer.tsx",
+    "CookieBanner": "src/components/CookieBanner.tsx",
+    "ScrollToTop": "src/components/ScrollToTop.tsx",
+    "WhatsAppButton": "src/components/WhatsAppButton.tsx"
+  },
+  "provider": {
+    "component": "MemoryRouter",
+    "props": {
+      "initialEntries": [
+        "/"
+      ]
+    }
+  },
+  "overrides": {
+    "Header": {
+      "cardMode": "single",
+      "viewport": "1280x150"
+    },
+    "Footer": {
+      "cardMode": "single",
+      "viewport": "1280x500"
+    },
+    "Layout": {
+      "cardMode": "single",
+      "viewport": "1280x900"
+    },
+    "CookieBanner": {
+      "cardMode": "single",
+      "viewport": "900x240"
+    },
+    "WhatsAppButton": {
+      "cardMode": "single",
+      "primaryStory": "AufDunklerFlaeche",
+      "viewport": "300x200"
+    },
+    "ScrollToTop": {
+      "cardMode": "single",
+      "primaryStory": "NachDemScrollen",
+      "viewport": "300x250"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}
